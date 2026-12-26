@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body { font-family: sans-serif; background: #f1f8e9; padding: 16px; }
+h1 { color: #2e7d32; }
+input { padding: 8px; }
+button { background: #2e7d32; color: white; padding: 12px 20px; border: 0; border-radius: 8px; }</style>
+<h1>Maize Profit Calculator</h1>
+<p>Yield (kg): <input id="y" type="number"></p>
+<p>Price per kg (MWK): <input id="p" type="number"></p>
+<h3>Costs (MWK)</h3>
+<p>Seed: <input id="s" type="number"></p>
+<p>Fertiliser: <input id="f" type="number"></p>
+<p>Labour: <input id="l" type="number"></p>
+<p>Other: <input id="o" type="number"></p>
+<button onclick="calc()">Calculate</button>
+<h2 id="r"></h2>
+<p id="t"></p>
+<p id="b"></p>
+
+<script>
+function calc() {
+  let costs = Number(s.value) + Number(f.value) + Number(l.value) + Number(o.value);
+  let profit = y.value * p.value - costs;
+  let word = profit < 0 ? "Loss" : "Profit";
+  r.textContent = word + ": MWK " + Math.abs(profit).toLocaleString();
+  r.style.color = profit < 0 ? "red" : "green";
+  t.textContent = "Total costs: MWK " + costs.toLocaleString();
+  b.textContent = y.value > 0
+    ? "Break-even price: MWK " + (costs / y.value).toFixed(2) + " per kg"
+    : "Enter a yield to get the break-even price";
+}
+</script>
