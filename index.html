@@ -6,10 +6,15 @@
 <title>Farm Crop Profit Calculator Malawi</title>
 <meta name="description" content="Calculate crop profit, costs and break-even price in Malawi Kwacha.">
 <meta name="google-site-verification" content="BmK9P83J59URUMCzbIWbTKv0CvGDg3-e5XeTVcVn0LI" />
-<style>body { font-family: sans-serif; background: #f1f8e9; padding: 16px; }
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e7d32">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+body { font-family: sans-serif; background: #f1f8e9; padding: 16px; }
 h1 { color: #2e7d32; }
 input { padding: 8px; }
-button { background: #2e7d32; color: white; padding: 12px 20px; border: 0; border-radius: 8px; }</style>
+button { background: #2e7d32; color: white; padding: 12px 20px; border: 0; border-radius: 8px; }
+</style>
 </head>
 <body>
 <h1>Farm Crop Profit Calculator</h1>
@@ -37,6 +42,8 @@ function calc() {
     ? "Break-even price: MWK " + (costs / y.value).toFixed(2) + " per kg"
     : "Enter a yield to get the break-even price";
 }
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
-</head>
-<body>
+</body>
+</html>
