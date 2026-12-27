@@ -1,6 +1,6 @@
 {
   "name": "Farm Crop Profit Calculator",
-  "short_name": "FarmProfit",
+  "short_name": "FarmProfit calculator",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
